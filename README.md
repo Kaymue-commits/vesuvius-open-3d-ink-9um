@@ -32,6 +32,14 @@ See [`DATASET_CARD.md`](DATASET_CARD.md) for cube format, S3 volume names, and c
 
 ### Held-Out PHerc0841 9.366 µm (6 Default Tiles, 60,213 Strict Points)
 - Upstream PR #2877 reference for `scrollprize/stos`: mean point AUC **0.550**, mean band-max AUC (±4 voxels) **0.546** (vs 2D Reader V3 reference **0.875**).
+- Local `scripts/eval_ink3d.py` measurements on the same held-out points (mean over 3 segments):
+
+| Model | Point AUC (Mean) | Band-Max AUC ±4 (Mean) | Results |
+|---|---:|---:|---|
+| `scrollprize/stos` (local `eval_ink3d.py` reproduction) | 0.5506 (0.55057) | 0.5458 (0.54576) | `results/g0_stos_official.json` |
+| `stos_9um_exp2` (fine-tuned on PHerc0139 9.362 µm) | 0.5533 (0.55329) | 0.5567 (0.55674) | `results/g0_stos_exp2.json` |
+| `scrollprize/ink_3d_dino_guided` (128³ EMA) | 0.5979 (0.59790) | 0.5955 (0.59545) | `results/g0_dino_official.json` |
+
 - See [`BENCHMARK.md`](BENCHMARK.md) for the full per-segment protocol and how to submit your model's scores using `scripts/eval_ink3d.py`.
 
 ## Quick Start (10-Second Verification)

@@ -423,7 +423,7 @@ def _infer_points_dino(model, volume, pts_zyx_P3: np.ndarray, *, side: int, batc
                     a = np.clip((a - lo) / (hi - lo), 0.0, 1.0)
                 else:
                     a = np.zeros_like(a)
-                xs.append(a)
+                xs.append(np.asarray(a, dtype=np.float32))  # np.percentile returns float64 in numpy 2.x
             x_B1DHW = torch.from_numpy(np.stack(xs, axis=0))[:, None].to(device)
             with torch.autocast(device_type=device.type, dtype=torch.bfloat16, enabled=use_autocast):
                 out = model(x_B1DHW)
