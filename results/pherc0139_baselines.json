@@ -1,0 +1,26 @@
+{
+  "dataset": "PHerc0139 9.362um (1,229 chunks of 128^3: 1,124 train / 105 same-scroll val, 4,029,119 val voxels, ink_frac=0.4722)",
+  "source_files": [
+    "/disk/ssd2/scrollprize-bot/s3d_v4/runs/stos_9um_exp2/zeroshot.json",
+    "/disk/ssd2/scrollprize-bot/s3d_v4/runs/stos_9um_exp2/val.jsonl",
+    "/disk/ssd2/scrollprize-bot/s3d_v4/runs/stos_9um_exp2/config.json"
+  ],
+  "runs": [
+    {
+      "name": "stos zero-shot (official stos-25.57m-linear-fs4.pt)",
+      "val_auc": 0.4624,
+      "val_auc_chunk_mean": 0.4644,
+      "notes": "Measured at spacing=1.0 and 3.9025 (identical); zero-shot 2.4um-trained stos does not transfer directly to 9.362um PHerc0139 chunks."
+    },
+    {
+      "name": "stos_9um_exp2 (fine-tuned stos, best step 6,000 / 40,000)",
+      "best_step": 6000,
+      "ema_val_auc": 0.6131,
+      "ema_val_auc_chunk_mean": 0.5705,
+      "student_val_auc": 0.6194,
+      "final_step": 40000,
+      "final_ema_val_auc": 0.5846,
+      "notes": "Clear single-scroll overfitting after step 6,000 (drops from 0.6131 to 0.5846 by step 40,000), motivating multi-scroll training data."
+    }
+  ]
+}

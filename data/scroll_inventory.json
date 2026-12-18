@@ -1,0 +1,105 @@
+{
+  "dataset": "vesuvius-open-3d-ink-9um-pilot-v0.1",
+  "license_data": "CC-BY-NC-4.0",
+  "license_code": "MIT",
+  "excluded_holdout_scrolls": [
+    "PHerc0125",
+    "PHerc0191",
+    "PHerc0211",
+    "PHerc0257",
+    "PHerc0268",
+    "PHerc0358",
+    "PHerc0800",
+    "PHerc0813",
+    "PHerc0826",
+    "PHerc1203",
+    "PHerc1218",
+    "PHerc1447",
+    "PHerc1545"
+  ],
+  "excluded_other_scrolls": [
+    "PHerc0841",
+    "PHercParis4"
+  ],
+  "total_scrolls": 4,
+  "total_cubes_128": 1059,
+  "total_supervised_points": 409230,
+  "total_ink_points": 112356,
+  "elapsed_s": 33.3,
+  "scrolls": [
+    {
+      "scroll": "PHerc0139",
+      "voxel_um": 9.362,
+      "volume_zarr": "20250728140407-9.362um-1.2m-113keV-masked.zarr",
+      "volume_shape_zyx": [
+        20974,
+        6621,
+        6621
+      ],
+      "segments": [
+        "20250831000000-w040_2025083102",
+        "20260108000000-w041_2026010816",
+        "20260115000000-w044_2026011522"
+      ],
+      "total_supervised_points": 161782,
+      "total_ink_points": 56115,
+      "ink_fraction": 0.3469,
+      "cubes_128_count": 470,
+      "sample_cubes_included": 2
+    },
+    {
+      "scroll": "PHerc0814",
+      "voxel_um": 9.362,
+      "volume_zarr": "20250804134230-9.362um-1.2m-113keV-masked.zarr",
+      "volume_shape_zyx": [
+        19390,
+        5784,
+        5784
+      ],
+      "segments": [
+        "20260226000000-46527_2um_try2"
+      ],
+      "total_supervised_points": 23485,
+      "total_ink_points": 7381,
+      "ink_fraction": 0.3143,
+      "cubes_128_count": 67,
+      "sample_cubes_included": 2
+    },
+    {
+      "scroll": "PHerc0500P2",
+      "voxel_um": 9.362,
+      "volume_zarr": "20250820143440-9.362um-1.2m-113keV-masked.zarr",
+      "volume_shape_zyx": [
+        7057,
+        4196,
+        4196
+      ],
+      "segments": [
+        "20250825181859--1"
+      ],
+      "total_supervised_points": 113233,
+      "total_ink_points": 24087,
+      "ink_fraction": 0.2127,
+      "cubes_128_count": 241,
+      "sample_cubes_included": 2
+    },
+    {
+      "scroll": "PHerc0009B",
+      "voxel_um": 8.64,
+      "volume_zarr": "20250521125136-8.640um-1.2m-116keV-masked.zarr",
+      "volume_shape_zyx": [
+        9598,
+        7837,
+        7837
+      ],
+      "segments": [
+        "20250919125754-auto_grown_20250919055754487_inp_hr"
+      ],
+      "total_supervised_points": 110730,
+      "total_ink_points": 24773,
+      "ink_fraction": 0.2237,
+      "cubes_128_count": 281,
+      "sample_cubes_included": 2
+    }
+  ]
+}

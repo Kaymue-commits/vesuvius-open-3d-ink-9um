@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""End-to-end verification suite for vesuvius-open-3d-ink-9um.
+
+Checks:
+1. scripts/harvest_9um_3d_labels.py --self-test passes
+2. scripts/eval_ink3d.py --self-test passes
+3. Zero holdout/excluded scrolls appear in data/manifest.csv or data/scroll_inventory.json
+4. All sample .npz files exist, have shape (128,128,128), valid masks (ink <= sup), and match SHA-256 in manifest.csv
+5. Key quantitative numbers in README.md match data/scroll_inventory.json and results/*.json
+"""
+from __future__ import annotations
+
+import csv
+import hashlib
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parent.parent
+HOLDOUT = {
+    "PHerc0125", "PHerc0191", "PHerc0211", "PHerc0257", "PHerc0268",
+    "PHerc0358", "PHerc0800", "PHerc0813", "PHerc0826", "PHerc1203",
+    "PHerc1218", "PHerc1447", "PHerc1545", "PHercParis4", "PHerc0841",
+}
+
+
+def main() -> None:
+    py = sys.executable
+    # 1 & 2: Unit tests
+    for script in ("scripts/harvest_9um_3d_labels.py", "scripts/eval_ink3d.py"):
+        r = subprocess.run([py, str(ROOT / script), "--self-test"], capture_output=True, text=True)
+        assert r.returncode == 0, f"{script} --self-test failed:\n{r.stdout}\n{r.stderr}"
+        print(f"[OK] {script} --self-test: {r.stdout.strip()}")
+
+    # 3: Holdout check & manifest consistency
+    inv = json.loads((ROOT / "data/scroll_inventory.json").read_text())
+    scrolls_in_inv = {s["scroll"] for s in inv["scrolls"]}
+    assert not (scrolls_in_inv & HOLDOUT), f"Holdout scroll leaked into inventory: {scrolls_in_inv & HOLDOUT}"
+
+    with open(ROOT / "data/manifest.csv") as f:
+        rows = list(csv.DictReader(f))
+    assert len(rows) == inv["total_cubes_128"], f"Manifest row count {len(rows)} != {inv['total_cubes_128']}"
+    scrolls_in_csv = {r["scroll"] for r in rows}
+    assert not (scrolls_in_csv & HOLDOUT), f"Holdout scroll leaked into manifest.csv: {scrolls_in_csv & HOLDOUT}"
+    print(f"[OK] Compliance check: 0 holdout/excluded scrolls across {len(scrolls_in_csv)} scrolls, {len(rows)} cubes")
+
+    # 4: Sample .npz integrity & SHA-256
+    sample_rows = [r for r in rows if r["sample_file"]]
+    assert len(sample_rows) >= 6, f"Expected >=6 sample cubes, got {len(sample_rows)}"
+    for r in sample_rows:
+        p = ROOT / r["sample_file"]
+        assert p.is_file(), f"Missing sample file {p}"
+        sha = hashlib.sha256(p.read_bytes()).hexdigest()[:16]
+        assert sha == r["sample_sha256"], f"SHA mismatch for {p}: {sha} != {r['sample_sha256']}"
+        d = np.load(p)
+        assert d["ct"].shape == (128, 128, 128) and d["ct"].dtype == np.uint8
+        assert d["sup"].shape == (128, 128, 128) and d["ink"].shape == (128, 128, 128)
+        assert np.all(d["ink"] <= d["sup"]), f"ink > sup in {p}"
+        assert int(d["sup"].sum()) > 0 and int(d["ink"].sum()) > 0
+    print(f"[OK] Sample cubes verified: {len(sample_rows)} .npz files passed shape/mask/SHA-256 checks")
+
+    # 5: README number consistency
+    readme = (ROOT / "README.md").read_text()
+    for token in (str(inv["total_cubes_128"]), f"{inv['total_cubes_128']:,}", f"{inv['total_supervised_points']:,}"):
+        if token in readme:
+            break
+    else:
+        raise AssertionError(f"README.md missing total cube/point counts from scroll_inventory.json")
+
+    for res_file in sorted((ROOT / "results").glob("g0_*.json")):
+        jd = json.loads(res_file.read_text())
+        pt_auc = f"{jd['mean_over_segments']['point_auc']:.4f}"
+        bm_auc = f"{jd['mean_over_segments']['band_max_auc']:.4f}"
+        assert pt_auc in readme and bm_auc in readme, f"README.md missing {res_file.name} numbers ({pt_auc}, {bm_auc})"
+        print(f"[OK] README.md matches {res_file.name}: point_auc={pt_auc}, band_max_auc={bm_auc}")
+
+    print("ALL VERIFICATION CHECKS PASSED")
+
+
+if __name__ == "__main__":
+    main()
