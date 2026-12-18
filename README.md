@@ -1,1 +1,61 @@
-IyBPcGVuIDNEIEluayBMYWJlbHMgKH45IMK1bSkgJiBDcm9zcy1TY3JvbGwgQmVuY2htYXJrCgpBbiBvcGVuLCBtdWx0aS1zY3JvbGwgKip+OSDCtW0gaXNvdHJvcGljIDNEIGluayBsYWJlbCBkYXRhc2V0KiosIHJlcHJvZHVjaWJsZSAqKmhhcnZlc3RpbmcgcGlwZWxpbmUqKiwgYW5kIHN0YW5kYXJkaXplZCAqKmhlbGQtb3V0IGJlbmNobWFyayoqIGZvciB0aGUgW1Zlc3V2aXVzIENoYWxsZW5nZSAzRCBJbmsgRGV0ZWN0aW9uIFByaXplXShodHRwczovL3Njcm9sbHByaXplLm9yZy8pLgoKIyMgSGlnaGxpZ2h0cyAoQWxpZ25lZCB3aXRoIFByb2dyZXNzIFByaXplIENyaXRlcmlhKQotICoqTXVsdGktc2Nyb2xsIH45IMK1bSAzRCBkYXRhc2V0IChQaWxvdCB2MC4xKSoqOiAqKjEsMDU5KiogbGFiZWxlZCAxMjjCsyBjdWJlcyAoKio0MDksMjMwKiogb3JnYW5pemVyLXN1cGVydmlzZWQgc3VyZmFjZSBwb2ludHMsICoqMTEyLDM1NioqIGluayBwb2ludHMpIGFjcm9zcyAqKjQgc3RyaWN0bHkgbm9uLWhvbGRvdXQgc2Nyb2xscyoqIChgUEhlcmMwMTM5YCwgYFBIZXJjMDgxNGAsIGBQSGVyYzA1MDBQMmAsIGBQSGVyYzAwMDlCYCksIHdpdGggKio4IHZlcmlmaWVkIHNhbXBsZSAxMjjCsyBgLm5wemAgY3ViZXMqKiBjb21taXR0ZWQgZGlyZWN0bHkgaW4gYGRhdGEvc2FtcGxlcy9gIGZvciBpbW1lZGlhdGUgZG93bmxvYWQgYW5kIHRlc3RpbmcuCi0gKipFeGFjdCBoYWxmLWNlbGwgYGNhbnZhc21hcGAgcHJvamVjdGlvbioqOiBNYXBzIG9yZ2FuaXplciBgMjAyNjA5MThgIDIuNCDCtW0gbGFiZWxzIG9udG8gbmF0aXZlIH45IMK1bSAzRCBDVCBncmlkcyB1c2luZyB0aGUgQy4gVGhvbWFzICYgUy4gQ2hpY29pbmVhdSAvIGBTY3JvbGxQcml6ZS92aWxsYWAgUFIgIzI4NzcgaGFsZi1jZWxsIGdyaWQgcmVzYW1wbGUg4oCUIGF2b2lkaW5nIHRoZSB+Ny414oCTOCBweCBtaXNhbGlnbm1lbnQgb2YgbmFpdmUgaW5kZXggc2NhbGluZy4KLSAqKkhhcmRjb2RlZCBob2xkb3V0ICYgc2NvcGUgZ3VhcmQqKjogYHNjcmlwdHMvaGFydmVzdF85dW1fM2RfbGFiZWxzLnB5YCBlbmZvcmNlcyBhIGNvbXBsaWFuY2UgYXNzZXJ0aW9uIHJlZnVzaW5nIGFsbCAxMyBHcmFuZCBQcml6ZSAvIDNEIEluayBob2xkb3V0IHNjcm9sbHMgKGBQSGVyYzAxMjVgLCBgMDE5MWAsIGAwMjExYCwgYDAyNTdgLCBgMDI2OGAsIGAwMzU4YCwgYDA4MDBgLCBgMDgxM2AsIGAwODI2YCwgYDEyMDNgLCBgMTIxOGAsIGAxNDQ3YCwgYDE1NDVgKSwgZXhjbHVkZXMgYFBIZXJjUGFyaXM0YCwgYW5kIGtlZXBzIGBQSGVyYzA4NDFgIHN0cmljdGx5IGhlbGQgb3V0IGZvciBldmFsdWF0aW9uLgotICoqU3RhbmRhcmRpemVkIDNEIGluayBiZW5jaG1hcmsgKGBzY3JpcHRzL2V2YWxfaW5rM2QucHlgKSoqOiBJbXBsZW1lbnRzIGV4YWN0IE1hbm4tV2hpdG5leSAqKnBvaW50IEFVQyoqLCBub3JtYWwgKipiYW5kLW1heCBBVUMgKGBrPTEuLjRgKSoqLCAqKkRpY2VAMC41IC8gYmVzdC10aHJlc2hvbGQgRGljZSoqLCBhbmQgYSAqKmxvbmdlc3Qtc3Ryb2tlIC8gY2hhcmFjdGVyLXJ1biByZWFkYWJpbGl0eSBwcm94eSoqLCB2ZXJpZmllZCBieSBidWlsdC1pbiBzeW50aGV0aWMgdW5pdCB0ZXN0cyAoYC0tc2VsZi10ZXN0YCkuCi0gKipBdXRvbWF0ZWQgdmVyaWZpY2F0aW9uKio6IGBzY3JpcHRzL3ZlcmlmeV9yZXBvLnB5YCBydW5zIGFsbCB1bml0IHRlc3RzLCBjaGVja3MgU0hBLTI1NiBpbnRlZ3JpdHkgb2YgZXZlcnkgc2FtcGxlIGN1YmUsIGF1ZGl0cyB6ZXJvIGhvbGRvdXQtc2Nyb2xsIGxlYWthZ2UsIGFuZCB2ZXJpZmllcyBkb2N1bWVudGF0aW9uIG51bWJlcnMgYWdhaW5zdCBKU09OIG91dHB1dHMuCgojIyBQaWxvdCB2MC4xIERhdGFzZXQgU3VtbWFyeSAoYGRhdGEvc2Nyb2xsX2ludmVudG9yeS5qc29uYCkKCnwgU2Nyb2xsIHwgVm94ZWwgU2l6ZSB8IFNlZ21lbnRzIHwgU3VwZXJ2aXNlZCBQb2ludHMgfCBJbmsgUG9pbnRzIHwgSW5rIEZyYWMgfCAxMjjCsyBDdWJlcyB8IFNhbXBsZXMgaW4gUmVwbyB8CnwtLS18LS0tOnwtLS06fC0tLTp8LS0tOnwtLS06fC0tLTp8LS0tOnwKfCBgUEhlcmMwMTM5YCB8IDkuMzYyIMK1bSB8IDMgfCAxNjEsNzgyIHwgNTYsMTE1IHwgMC4zNDY5IHwgNDcwIHwgMiB8CnwgYFBIZXJjMDgxNGAgfCA5LjM2MiDCtW0gfCAxIHwgMjMsNDg1IHwgNywzODEgfCAwLjMxNDMgfCA2NyB8IDIgfAp8IGBQSGVyYzA1MDBQMmAgfCA5LjM2MiDCtW0gfCAxIHwgMTEzLDIzMyB8IDI0LDA4NyB8IDAuMjEyNyB8IDI0MSB8IDIgfAp8IGBQSGVyYzAwMDlCYCB8IDguNjQwIMK1bSB8IDEgfCAxMTAsNzMwIHwgMjQsNzczIHwgMC4yMjM3IHwgMjgxIHwgMiB8CnwgKipUb3RhbCoqIHwgKio4LjY04oCTOS4zNiDCtW0qKiB8ICoqNioqIHwgKio0MDksMjMwKiogfCAqKjExMiwzNTYqKiB8ICoqMC4yNzQ2KiogfCAqKjEsMDU5KiogfCAqKjgqKiB8CgpTZWUgW2BEQVRBU0VUX0NBUkQubWRgXShEQVRBU0VUX0NBUkQubWQpIGZvciBjdWJlIGZvcm1hdCwgUzMgdm9sdW1lIG5hbWVzLCBhbmQgY29vcmRpbmF0ZSBjb252ZW50aW9ucy4KCiMjIFF1YW50aXRhdGl2ZSBCYXNlbGluZXMgKGByZXN1bHRzL3BoZXJjMDEzOV9iYXNlbGluZXMuanNvbmAgJiBbYEJFTkNITUFSSy5tZGBdKEJFTkNITUFSSy5tZCkpCgojIyMgU2FtZS1TY3JvbGwgUEhlcmMwMTM5IDkuMzYyIMK1bSAoMSwxMjQgdHJhaW4gLyAxMDUgdmFsIGNodW5rcywgNCwwMjksMTE5IHZhbCB2b3hlbHMpCnwgTW9kZWwgfCBQb29sZWQgVmFsIEFVQyB8IENodW5rLU1lYW4gVmFsIEFVQyB8IEZpbmRpbmcgfAp8LS0tfC0tLTp8LS0tOnwtLS18CnwgYHNjcm9sbHByaXplL3N0b3NgIHplcm8tc2hvdCB8ICoqMC40NjI0KiogfCAwLjQ2NDQgfCAyLjQgwrVtIGNoZWNrcG9pbnQgZG9lcyBub3QgdHJhbnNmZXIgemVyby1zaG90IHRvIDkuMzYyIMK1bSB8CnwgYHN0b3NfOXVtX2V4cDJgIEVNQSAoYmVzdCBzdGVwIDYsMDAwKSB8ICoqMC42MTMxKiogfCAwLjU3MDUgfCBTdHVkZW50IHBlYWsgMC42MTk0OyBjbGVhciBpbXByb3ZlbWVudCBmcm9tIDkgwrVtIGZpbmUtdHVuaW5nIHwKfCBgc3Rvc185dW1fZXhwMmAgRU1BIChzdGVwIDQwLDAwMCkgfCAqKjAuNTg0NioqIHwgMC41MzU5IHwgU2luZ2xlLXNjcm9sbCBvdmVyZml0dGluZyBhZnRlciBzdGVwIDYsMDAwIOKGkiBtb3RpdmF0ZXMgbXVsdGktc2Nyb2xsIGRhdGEgfAoKIyMjIEhlbGQtT3V0IFBIZXJjMDg0MSA5LjM2NiDCtW0gKDYgRGVmYXVsdCBUaWxlcywgNjAsMjEzIFN0cmljdCBQb2ludHMpCi0gVXBzdHJlYW0gUFIgIzI4NzcgcmVmZXJlbmNlIGZvciBgc2Nyb2xscHJpemUvc3Rvc2A6IG1lYW4gcG9pbnQgQVVDICoqMC41NTAqKiwgbWVhbiBiYW5kLW1heCBBVUMgKMKxNCB2b3hlbHMpICoqMC41NDYqKiAodnMgMkQgUmVhZGVyIFYzIHJlZmVyZW5jZSAqKjAuODc1KiopLgotIExvY2FsIGBzY3JpcHRzL2V2YWxfaW5rM2QucHlgIG1lYXN1cmVtZW50cyBvbiB0aGUgc2FtZSBoZWxkLW91dCBwb2ludHMgKG1lYW4gb3ZlciAzIHNlZ21lbnRzKToKCnwgTW9kZWwgfCBQb2ludCBBVUMgKE1lYW4pIHwgQmFuZC1NYXggQVVDIMKxNCAoTWVhbikgfCBSZXN1bHRzIHwKfC0tLXwtLS06fC0tLTp8LS0tfAp8IGBzY3JvbGxwcml6ZS9zdG9zYCAobG9jYWwgYGV2YWxfaW5rM2QucHlgIHJlcHJvZHVjdGlvbikgfCAwLjU1MDYgKDAuNTUwNTcpIHwgMC41NDU4ICgwLjU0NTc2KSB8IGByZXN1bHRzL2cwX3N0b3Nfb2ZmaWNpYWwuanNvbmAgfAp8IGBzdG9zXzl1bV9leHAyYCAoZmluZS10dW5lZCBvbiBQSGVyYzAxMzkgOS4zNjIgwrVtKSB8IDAuNTUzMyAoMC41NTMyOSkgfCAwLjU1NjcgKDAuNTU2NzQpIHwgYHJlc3VsdHMvZzBfc3Rvc19leHAyLmpzb25gIHwKfCBgc2Nyb2xscHJpemUvaW5rXzNkX2Rpbm9fZ3VpZGVkYCAoMTI4wrMgRU1BKSB8IDAuNTk3OSAoMC41OTc5MCkgfCAwLjU5NTUgKDAuNTk1NDUpIHwgYHJlc3VsdHMvZzBfZGlub19vZmZpY2lhbC5qc29uYCB8CgotIFNlZSBbYEJFTkNITUFSSy5tZGBdKEJFTkNITUFSSy5tZCkgZm9yIHRoZSBmdWxsIHBlci1zZWdtZW50IHByb3RvY29sIGFuZCBob3cgdG8gc3VibWl0IHlvdXIgbW9kZWwncyBzY29yZXMgdXNpbmcgYHNjcmlwdHMvZXZhbF9pbmszZC5weWAuCgojIyBRdWljayBTdGFydCAoMTAtU2Vjb25kIFZlcmlmaWNhdGlvbikKYGBgYmFzaApwaXAgaW5zdGFsbCBudW1weSBzY2lweSB0aWZmZmlsZSAiemFycj49MyIKCiMgMS4gUnVuIGZ1bGwgdmVyaWZpY2F0aW9uIHN1aXRlICh1bml0IHRlc3RzLCBjb21wbGlhbmNlIGd1YXJkLCBzYW1wbGUgY3ViZSBTSEEtMjU2LCBkb2Mgc3luYykKcHl0aG9uIHNjcmlwdHMvdmVyaWZ5X3JlcG8ucHkKCiMgMi4gTG9hZCBhbnkgaW5jbHVkZWQgMTI4XjMgOSB1bSBzYW1wbGUgY3ViZQpweXRob24gLWMgImltcG9ydCBudW1weSBhcyBucDsgZCA9IG5wLmxvYWQoJ2RhdGEvc2FtcGxlcy9QSGVyYzAxMzlfYzI2XzIyXzE3Lm5weicpOyBwcmludCh7azogZFtrXS5zaGFwZSBmb3IgayBpbiBkLmZpbGVzfSkiCgojIDMuIFJlLWhhcnZlc3QgZnVsbCBtYW5pZmVzdCAmIHNhbXBsZSBjdWJlcyBmcm9tIHB1YmxpYyBWZXN1dml1cyBTMwpweXRob24gc2NyaXB0cy9oYXJ2ZXN0Xzl1bV8zZF9sYWJlbHMucHkgLS1vdXQtZGlyIGRhdGEgLS1zYW1wbGVzLXBlci1zY3JvbGwgMgpgYGAKCiMjIExpY2Vuc2VzCi0gKipDb2RlIChgc2NyaXB0cy9gKSoqOiBNSVQgTGljZW5zZSAoW2BMSUNFTlNFYF0oTElDRU5TRSkpLgotICoqRGVyaXZlZCBEYXRhc2V0IE1hbmlmZXN0cyAmIFNhbXBsZSBDdWJlcyAoYGRhdGEvYCkqKjogQ0MgQlktTkMgNC4wIChbYERBVEFfTElDRU5TRS5tZGBdKERBVEFfTElDRU5TRS5tZCkpLCBmb2xsb3dpbmcgdXBzdHJlYW0gVmVzdXZpdXMgQ2hhbGxlbmdlIE9wZW4gRGF0YSB0ZXJtcy4K
+# Open 3D Ink Labels (~9 µm) & Cross-Scroll Benchmark
+
+An open, multi-scroll **~9 µm isotropic 3D ink label dataset**, reproducible **harvesting pipeline**, and standardized **held-out benchmark** for the [Vesuvius Challenge 3D Ink Detection Prize](https://scrollprize.org/).
+
+## Highlights (Aligned with Progress Prize Criteria)
+- **Multi-scroll ~9 µm 3D dataset (Pilot v0.1)**: **1,059** labeled 128³ cubes (**409,230** organizer-supervised surface points, **112,356** ink points) across **4 strictly non-holdout scrolls** (`PHerc0139`, `PHerc0814`, `PHerc0500P2`, `PHerc0009B`), with **8 verified sample 128³ `.npz` cubes** committed directly in `data/samples/` for immediate download and testing.
+- **Exact half-cell `canvasmap` projection**: Maps organizer `20260918` 2.4 µm labels onto native ~9 µm 3D CT grids using the C. Thomas & S. Chicoineau / `ScrollPrize/villa` PR #2877 half-cell grid resample — avoiding the ~7.5–8 px misalignment of naive index scaling.
+- **Hardcoded holdout & scope guard**: `scripts/harvest_9um_3d_labels.py` enforces a compliance assertion refusing all 13 Grand Prize / 3D Ink holdout scrolls (`PHerc0125`, `0191`, `0211`, `0257`, `0268`, `0358`, `0800`, `0813`, `0826`, `1203`, `1218`, `1447`, `1545`), excludes `PHercParis4`, and keeps `PHerc0841` strictly held out for evaluation.
+- **Standardized 3D ink benchmark (`scripts/eval_ink3d.py`)**: Implements exact Mann-Whitney **point AUC**, normal **band-max AUC (`k=1..4`)**, **Dice@0.5 / best-threshold Dice**, and a **longest-stroke / character-run readability proxy**, verified by built-in synthetic unit tests (`--self-test`).
+- **Automated verification**: `scripts/verify_repo.py` runs all unit tests, checks SHA-256 integrity of every sample cube, audits zero holdout-scroll leakage, and verifies documentation numbers against JSON outputs.
+
+## Pilot v0.1 Dataset Summary (`data/scroll_inventory.json`)
+
+| Scroll | Voxel Size | Segments | Supervised Points | Ink Points | Ink Frac | 128³ Cubes | Samples in Repo |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| `PHerc0139` | 9.362 µm | 3 | 161,782 | 56,115 | 0.3469 | 470 | 2 |
+| `PHerc0814` | 9.362 µm | 1 | 23,485 | 7,381 | 0.3143 | 67 | 2 |
+| `PHerc0500P2` | 9.362 µm | 1 | 113,233 | 24,087 | 0.2127 | 241 | 2 |
+| `PHerc0009B` | 8.640 µm | 1 | 110,730 | 24,773 | 0.2237 | 281 | 2 |
+| **Total** | **8.64–9.36 µm** | **6** | **409,230** | **112,356** | **0.2746** | **1,059** | **8** |
+
+See [`DATASET_CARD.md`](DATASET_CARD.md) for cube format, S3 volume names, and coordinate conventions.
+
+## Quantitative Baselines (`results/pherc0139_baselines.json` & [`BENCHMARK.md`](BENCHMARK.md))
+
+### Same-Scroll PHerc0139 9.362 µm (1,124 train / 105 val chunks, 4,029,119 val voxels)
+| Model | Pooled Val AUC | Chunk-Mean Val AUC | Finding |
+|---|---:|---:|---|
+| `scrollprize/stos` zero-shot | **0.4624** | 0.4644 | 2.4 µm checkpoint does not transfer zero-shot to 9.362 µm |
+| `stos_9um_exp2` EMA (best step 6,000) | **0.6131** | 0.5705 | Student peak 0.6194; clear improvement from 9 µm fine-tuning |
+| `stos_9um_exp2` EMA (step 40,000) | **0.5846** | 0.5359 | Single-scroll overfitting after step 6,000 → motivates multi-scroll data |
+
+### Held-Out PHerc0841 9.366 µm (6 Default Tiles, 60,213 Strict Points)
+- Upstream PR #2877 reference for `scrollprize/stos`: mean point AUC **0.550**, mean band-max AUC (±4 voxels) **0.546** (vs 2D Reader V3 reference **0.875**).
+- Local `scripts/eval_ink3d.py` measurements on the same held-out points (mean over 3 segments):
+
+| Model | Point AUC (Mean) | Band-Max AUC ±4 (Mean) | Results |
+|---|---:|---:|---|
+| `scrollprize/stos` (local `eval_ink3d.py` reproduction) | 0.5506 (0.55057) | 0.5458 (0.54576) | `results/g0_stos_official.json` |
+| `stos_9um_exp2` (fine-tuned on PHerc0139 9.362 µm) | 0.5533 (0.55329) | 0.5567 (0.55674) | `results/g0_stos_exp2.json` |
+| `scrollprize/ink_3d_dino_guided` (128³ EMA) | 0.5979 (0.59790) | 0.5955 (0.59545) | `results/g0_dino_official.json` |
+
+- See [`BENCHMARK.md`](BENCHMARK.md) for the full per-segment protocol and how to submit your model's scores using `scripts/eval_ink3d.py`.
+
+## Quick Start (10-Second Verification)
+```bash
+pip install numpy scipy tifffile "zarr>=3"
+
+# 1. Run full verification suite (unit tests, compliance guard, sample cube SHA-256, doc sync)
+python scripts/verify_repo.py
+
+# 2. Load any included 128^3 9 um sample cube
+python -c "import numpy as np; d = np.load('data/samples/PHerc0139_c26_22_17.npz'); print({k: d[k].shape for k in d.files})"
+
+# 3. Re-harvest full manifest & sample cubes from public Vesuvius S3
+python scripts/harvest_9um_3d_labels.py --out-dir data --samples-per-scroll 2
+```
+
+## Licenses
+- **Code (`scripts/`)**: MIT License ([`LICENSE`](LICENSE)).
+- **Derived Dataset Manifests & Sample Cubes (`data/`)**: CC BY-NC 4.0 ([`DATA_LICENSE.md`](DATA_LICENSE.md)), following upstream Vesuvius Challenge Open Data terms.

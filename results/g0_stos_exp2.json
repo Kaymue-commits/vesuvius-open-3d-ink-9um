@@ -1,1 +1,128 @@
-ewogICJtb2RlIjogInN0b3MiLAogICJjaGVja3BvaW50IjogIi9kaXNrL3NzZDIvc2Nyb2xscHJpemUtYm90L3MzZF92NC9ydW5zL3N0b3NfOXVtX2V4cDIvYmVzdC5wdCIsCiAgImVsYXBzZWRfcyI6IDQwLjcsCiAgIm1lYW5fb3Zlcl9zZWdtZW50cyI6IHsKICAgICJwb2ludF9hdWMiOiAwLjU1MzI5LAogICAgImJhbmRfbWF4X2sxX2F1YyI6IDAuNTU0ODksCiAgICAiYmFuZF9tYXhfazJfYXVjIjogMC41NTYxNSwKICAgICJiYW5kX21heF9rM19hdWMiOiAwLjU1NjcxLAogICAgImJhbmRfbWF4X2s0X2F1YyI6IDAuNTU2NzQsCiAgICAiYmFuZF9tYXhfYXVjIjogMC41NTY3NCwKICAgICJwb2ludF9iZXN0X2RpY2UiOiAwLjQyNTcsCiAgICAiYmFuZF9tYXhfYmVzdF9kaWNlIjogMC40MjUzCiAgfSwKICAic2VnbWVudHMiOiB7CiAgICAiMjAyNjAyMjAyMTMxMjctdzAwIjogewogICAgICAicG9pbnRzIjogMzA5MDUsCiAgICAgICJpbmtfZnJhY3Rpb24iOiAwLjI0MDUsCiAgICAgICJwb2ludF9hdWMiOiAwLjUzNTgsCiAgICAgICJwZXJfb2Zmc2V0X2F1YyI6IHsKICAgICAgICAiLTQiOiAwLjUxOTE0LAogICAgICAgICItMyI6IDAuNTIzMiwKICAgICAgICAiLTIiOiAwLjUyNzk5LAogICAgICAgICItMSI6IDAuNTMyNTUsCiAgICAgICAgIjAiOiAwLjUzNTgsCiAgICAgICAgIjEiOiAwLjUzNzMyLAogICAgICAgICIyIjogMC41Mzg0NSwKICAgICAgICAiMyI6IDAuNTM5MjcsCiAgICAgICAgIjQiOiAwLjUzOTk0CiAgICAgIH0sCiAgICAgICJiYW5kX21heF9rMV9hdWMiOiAwLjUzNjA2LAogICAgICAiYmFuZF9tYXhfazJfYXVjIjogMC41MzUzMSwKICAgICAgImJhbmRfbWF4X2szX2F1YyI6IDAuNTM0MDEsCiAgICAgICJiYW5kX21heF9rNF9hdWMiOiAwLjUzMjc5LAogICAgICAiYmFuZF9tYXhfYXVjIjogMC41MzI3OSwKICAgICAgInBvaW50X2RpY2VfMDUiOiAwLjM1NzE2LAogICAgICAicG9pbnRfYmVzdF9kaWNlIjogMC4zOTQyOCwKICAgICAgInBvaW50X2Jlc3RfdGhyZXNoIjogMC4xNSwKICAgICAgImJhbmRfbWF4X2RpY2VfMDUiOiAwLjM3NDk4LAogICAgICAiYmFuZF9tYXhfYmVzdF9kaWNlIjogMC4zOTM0MiwKICAgICAgImJhbmRfbWF4X2Jlc3RfdGhyZXNoIjogMC4xNSwKICAgICAgInN0cm9rZV9wb2ludCI6IHsKICAgICAgICAibWF4X3N0cm9rZV9zcGFuX3B4IjogMzc0Ljk4LAogICAgICAgICJtYXhfMWRfcnVuX3B4IjogMjA4LAogICAgICAgICJtYXhfY2hhcl9ydW4iOiAxCiAgICAgIH0sCiAgICAgICJzdHJva2VfYmFuZF9tYXgiOiB7CiAgICAgICAgIm1heF9zdHJva2Vfc3Bhbl9weCI6IDM3NC45OCwKICAgICAgICAibWF4XzFkX3J1bl9weCI6IDIwOCwKICAgICAgICAibWF4X2NoYXJfcnVuIjogMAogICAgICB9CiAgICB9LAogICAgIjIwMjYwMjIwMjE0NzMyLWF1dG9fZ3Jvd25fMjAyNjAyMjAxNDQ1NTI4OTYiOiB7CiAgICAgICJwb2ludHMiOiAxODc1MCwKICAgICAgImlua19mcmFjdGlvbiI6IDAuMzI2MSwKICAgICAgInBvaW50X2F1YyI6IDAuNTg4NjksCiAgICAgICJwZXJfb2Zmc2V0X2F1YyI6IHsKICAgICAgICAiLTQiOiAwLjU3NjUxLAogICAgICAgICItMyI6IDAuNTc4MTIsCiAgICAgICAgIi0yIjogMC41ODA5OSwKICAgICAgICAiLTEiOiAwLjU4NDU0LAogICAgICAgICIwIjogMC41ODg2OSwKICAgICAgICAiMSI6IDAuNTkyNzcsCiAgICAgICAgIjIiOiAwLjU5NTM3LAogICAgICAgICIzIjogMC41OTQ5MywKICAgICAgICAiNCI6IDAuNTkwNDQKICAgICAgfSwKICAgICAgImJhbmRfbWF4X2sxX2F1YyI6IDAuNTg4ODksCiAgICAgICJiYW5kX21heF9rMl9hdWMiOiAwLjU4OTU1LAogICAgICAiYmFuZF9tYXhfazNfYXVjIjogMC41ODk4MSwKICAgICAgImJhbmRfbWF4X2s0X2F1YyI6IDAuNTg5NDIsCiAgICAgICJiYW5kX21heF9hdWMiOiAwLjU4OTQyLAogICAgICAicG9pbnRfZGljZV8wNSI6IDAuNDcwNiwKICAgICAgInBvaW50X2Jlc3RfZGljZSI6IDAuNDk2NzgsCiAgICAgICJwb2ludF9iZXN0X3RocmVzaCI6IDAuMTc1LAogICAgICAiYmFuZF9tYXhfZGljZV8wNSI6IDAuNDg5NTEsCiAgICAgICJiYW5kX21heF9iZXN0X2RpY2UiOiAwLjQ5NTMxLAogICAgICAiYmFuZF9tYXhfYmVzdF90aHJlc2giOiAwLjIsCiAgICAgICJzdHJva2VfcG9pbnQiOiB7CiAgICAgICAgIm1heF9zdHJva2Vfc3Bhbl9weCI6IDE0My41OSwKICAgICAgICAibWF4XzFkX3J1bl9weCI6IDEwNCwKICAgICAgICAibWF4X2NoYXJfcnVuIjogMAogICAgICB9LAogICAgICAic3Ryb2tlX2JhbmRfbWF4IjogewogICAgICAgICJtYXhfc3Ryb2tlX3NwYW5fcHgiOiAxNDMuNTksCiAgICAgICAgIm1heF8xZF9ydW5fcHgiOiAxMDQsCiAgICAgICAgIm1heF9jaGFyX3J1biI6IDAKICAgICAgfQogICAgfSwKICAgICIyMDI2MDIyMTAyMjgxNC1hdXRvX2dyb3duXzIwMjYwMjIwMTc0MjUyNDA1IjogewogICAgICAicG9pbnRzIjogMTA1NTgsCiAgICAgICJpbmtfZnJhY3Rpb24iOiAwLjIzNjMsCiAgICAgICJwb2ludF9hdWMiOiAwLjUzNTM3LAogICAgICAicGVyX29mZnNldF9hdWMiOiB7CiAgICAgICAgIi00IjogMC41MzMwNSwKICAgICAgICAiLTMiOiAwLjUzNTcxLAogICAgICAgICItMiI6IDAuNTM4MTgsCiAgICAgICAgIi0xIjogMC41MzgyLAogICAgICAgICIwIjogMC41MzUzNywKICAgICAgICAiMSI6IDAuNTMwNzIsCiAgICAgICAgIjIiOiAwLjUyNjQ0LAogICAgICAgICIzIjogMC41MjI4NywKICAgICAgICAiNCI6IDAuNTE5MzEKICAgICAgfSwKICAgICAgImJhbmRfbWF4X2sxX2F1YyI6IDAuNTM5NzMsCiAgICAgICJiYW5kX21heF9rMl9hdWMiOiAwLjU0MzU4LAogICAgICAiYmFuZF9tYXhfazNfYXVjIjogMC41NDYzLAogICAgICAiYmFuZF9tYXhfazRfYXVjIjogMC41NDgwMiwKICAgICAgImJhbmRfbWF4X2F1YyI6IDAuNTQ4MDIsCiAgICAgICJwb2ludF9kaWNlXzA1IjogMC4zNzQ0NCwKICAgICAgInBvaW50X2Jlc3RfZGljZSI6IDAuMzg2MDQsCiAgICAgICJwb2ludF9iZXN0X3RocmVzaCI6IDAuMSwKICAgICAgImJhbmRfbWF4X2RpY2VfMDUiOiAwLjM4NTc0LAogICAgICAiYmFuZF9tYXhfYmVzdF9kaWNlIjogMC4zODcxNywKICAgICAgImJhbmRfbWF4X2Jlc3RfdGhyZXNoIjogMC4xNzUsCiAgICAgICJzdHJva2VfcG9pbnQiOiB7CiAgICAgICAgIm1heF9zdHJva2Vfc3Bhbl9weCI6IDE0Ny4wOCwKICAgICAgICAibWF4XzFkX3J1bl9weCI6IDEwNCwKICAgICAgICAibWF4X2NoYXJfcnVuIjogMAogICAgICB9LAogICAgICAic3Ryb2tlX2JhbmRfbWF4IjogewogICAgICAgICJtYXhfc3Ryb2tlX3NwYW5fcHgiOiAxNDcuMDgsCiAgICAgICAgIm1heF8xZF9ydW5fcHgiOiAxMDQsCiAgICAgICAgIm1heF9jaGFyX3J1biI6IDAKICAgICAgfQogICAgfQogIH0KfQ==
+{
+  "mode": "stos",
+  "checkpoint": "/disk/ssd2/scrollprize-bot/s3d_v4/runs/stos_9um_exp2/best.pt",
+  "elapsed_s": 40.7,
+  "mean_over_segments": {
+    "point_auc": 0.55329,
+    "band_max_k1_auc": 0.55489,
+    "band_max_k2_auc": 0.55615,
+    "band_max_k3_auc": 0.55671,
+    "band_max_k4_auc": 0.55674,
+    "band_max_auc": 0.55674,
+    "point_best_dice": 0.4257,
+    "band_max_best_dice": 0.4253
+  },
+  "segments": {
+    "20260220213127-w00": {
+      "points": 30905,
+      "ink_fraction": 0.2405,
+      "point_auc": 0.5358,
+      "per_offset_auc": {
+        "-4": 0.51914,
+        "-3": 0.5232,
+        "-2": 0.52799,
+        "-1": 0.53255,
+        "0": 0.5358,
+        "1": 0.53732,
+        "2": 0.53845,
+        "3": 0.53927,
+        "4": 0.53994
+      },
+      "band_max_k1_auc": 0.53606,
+      "band_max_k2_auc": 0.53531,
+      "band_max_k3_auc": 0.53401,
+      "band_max_k4_auc": 0.53279,
+      "band_max_auc": 0.53279,
+      "point_dice_05": 0.35716,
+      "point_best_dice": 0.39428,
+      "point_best_thresh": 0.15,
+      "band_max_dice_05": 0.37498,
+      "band_max_best_dice": 0.39342,
+      "band_max_best_thresh": 0.15,
+      "stroke_point": {
+        "max_stroke_span_px": 374.98,
+        "max_1d_run_px": 208,
+        "max_char_run": 1
+      },
+      "stroke_band_max": {
+        "max_stroke_span_px": 374.98,
+        "max_1d_run_px": 208,
+        "max_char_run": 0
+      }
+    },
+    "20260220214732-auto_grown_20260220144552896": {
+      "points": 18750,
+      "ink_fraction": 0.3261,
+      "point_auc": 0.58869,
+      "per_offset_auc": {
+        "-4": 0.57651,
+        "-3": 0.57812,
+        "-2": 0.58099,
+        "-1": 0.58454,
+        "0": 0.58869,
+        "1": 0.59277,
+        "2": 0.59537,
+        "3": 0.59493,
+        "4": 0.59044
+      },
+      "band_max_k1_auc": 0.58889,
+      "band_max_k2_auc": 0.58955,
+      "band_max_k3_auc": 0.58981,
+      "band_max_k4_auc": 0.58942,
+      "band_max_auc": 0.58942,
+      "point_dice_05": 0.4706,
+      "point_best_dice": 0.49678,
+      "point_best_thresh": 0.175,
+      "band_max_dice_05": 0.48951,
+      "band_max_best_dice": 0.49531,
+      "band_max_best_thresh": 0.2,
+      "stroke_point": {
+        "max_stroke_span_px": 143.59,
+        "max_1d_run_px": 104,
+        "max_char_run": 0
+      },
+      "stroke_band_max": {
+        "max_stroke_span_px": 143.59,
+        "max_1d_run_px": 104,
+        "max_char_run": 0
+      }
+    },
+    "20260221022814-auto_grown_20260220174252405": {
+      "points": 10558,
+      "ink_fraction": 0.2363,
+      "point_auc": 0.53537,
+      "per_offset_auc": {
+        "-4": 0.53305,
+        "-3": 0.53571,
+        "-2": 0.53818,
+        "-1": 0.5382,
+        "0": 0.53537,
+        "1": 0.53072,
+        "2": 0.52644,
+        "3": 0.52287,
+        "4": 0.51931
+      },
+      "band_max_k1_auc": 0.53973,
+      "band_max_k2_auc": 0.54358,
+      "band_max_k3_auc": 0.5463,
+      "band_max_k4_auc": 0.54802,
+      "band_max_auc": 0.54802,
+      "point_dice_05": 0.37444,
+      "point_best_dice": 0.38604,
+      "point_best_thresh": 0.1,
+      "band_max_dice_05": 0.38574,
+      "band_max_best_dice": 0.38717,
+      "band_max_best_thresh": 0.175,
+      "stroke_point": {
+        "max_stroke_span_px": 147.08,
+        "max_1d_run_px": 104,
+        "max_char_run": 0
+      },
+      "stroke_band_max": {
+        "max_stroke_span_px": 147.08,
+        "max_1d_run_px": 104,
+        "max_char_run": 0
+      }
+    }
+  }
+}
