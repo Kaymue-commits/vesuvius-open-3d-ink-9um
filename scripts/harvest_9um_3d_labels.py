@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""Harvest multi-scroll ~9 um 3D ink label datasets from public Vesuvius Challenge S3 data.
+"""Harvest multi-scroll ~8-9 um 3D ink label datasets from public Vesuvius Challenge data.
 
-Maps organizer 20260918 2D human ink labels (drawn on ~2.4 um canvases) onto native ~9 um
+Maps organizer 20260918 2D human ink labels (drawn on ~2.2-2.4 um canvases) onto native ~8-9 um
 3D CT voxel coordinates using the exact half-cell canvasmap resample (C. Thomas & S. Chicoineau /
 ScrollPrize/villa PR #2877), eliminating the ~7.5-8 px misalignment of naive index scaling.
+
+v0.2 covers the complete exhaustive set of 5 eligible non-holdout scrolls (17 labeled segments)
+with organizer 20260918 ink labels in the public vesuvius-challenge-open-data S3 catalog
+(metadata/history/20261215T133518Z/metadata.json, 52 samples audited).
 
 Compliance guard:
 - Refuses to harvest any of the 13 Grand Prize / 3D Ink Detection Prize holdout scrolls.
@@ -43,6 +47,12 @@ PILOT_SOURCES: list[dict[str, Any]] = [
         "um_9": 9.362,
         "segments": [
             (
+                "20250108000005-w030_2025010818",
+                "20250108000005-on-20260102150214-2.399um.tifxyz",
+                "20250108000005-on-20250728140407-9.362um.tifxyz",
+                "ink-labels/2.399um-volume-20260102150214/20260918",
+            ),
+            (
                 "20250831000000-w040_2025083102",
                 "20250831000000-on-20260102150214-2.399um.tifxyz",
                 "20250831000000-on-20250728140407-9.362um.tifxyz",
@@ -55,9 +65,33 @@ PILOT_SOURCES: list[dict[str, Any]] = [
                 "ink-labels/2.399um-volume-20260102150214/20260918",
             ),
             (
+                "20260112000000-w043_2026011217",
+                "20260112000000-on-20260102150214-2.399um.tifxyz",
+                "20260112000000-on-20250728140407-9.362um.tifxyz",
+                "ink-labels/2.399um-volume-20260102150214/20260918",
+            ),
+            (
                 "20260115000000-w044_2026011522",
                 "20260115000000-on-20260102150214-2.399um.tifxyz",
                 "20260115000000-on-20250728140407-9.362um.tifxyz",
+                "ink-labels/2.399um-volume-20260102150214/20260918",
+            ),
+            (
+                "20260126000000-w045_2026012619",
+                "20260126000000-on-20260102150214-2.399um.tifxyz",
+                "20260126000000-on-20250728140407-9.362um.tifxyz",
+                "ink-labels/2.399um-volume-20260102150214/20260918",
+            ),
+            (
+                "20260302000000-w039_2026030210",
+                "20260302000000-on-20260102150214-2.399um.tifxyz",
+                "20260302000000-on-20250728140407-9.362um.tifxyz",
+                "ink-labels/2.399um-volume-20260102150214/20260918",
+            ),
+            (
+                "20260317000000-w035_2026031718",
+                "20260317000000-on-20260102150214-2.399um.tifxyz",
+                "20260317000000-on-20250728140407-9.362um.tifxyz",
                 "ink-labels/2.399um-volume-20260102150214/20260918",
             ),
         ],
@@ -101,6 +135,50 @@ PILOT_SOURCES: list[dict[str, Any]] = [
             ),
         ],
     },
+    {
+        "scroll": "PHerc1667",
+        "vol_9um": "20231117161658.zarr",
+        "vol_url": "https://dl.ash2txt.org/full-scrolls/Scroll4/PHerc1667.volpkg/volumes_zarr/20231117161658.zarr",
+        "um_9": 7.910,
+        "segments": [
+            (
+                "20240304141531-w013_20240304141531_flatboi",
+                "20240304141531-on-20251217075048-2.399um.tifxyz",
+                "20240304141531-on-20231117161658-7.91um.tifxyz",
+                "ink-labels/2.399um-volume-20251217075048/20260918",
+            ),
+            (
+                "20240304144031-w018_20240304144031_flatboi",
+                "20240304144031-on-20251217075048-2.399um.tifxyz",
+                "20240304144031-on-20231117161658-7.91um.tifxyz",
+                "ink-labels/2.399um-volume-20251217075048/20260918",
+            ),
+            (
+                "20240304161941-w023_20240304161941_flatboi",
+                "20240304161941-on-20251217075048-2.399um.tifxyz",
+                "20240304161941-on-20231117161658-7.91um.tifxyz",
+                "ink-labels/2.399um-volume-20251217075048/20260918",
+            ),
+            (
+                "20251208130119-w028_20251208130119156_flatboi",
+                "20251208130119-on-20251217075048-2.399um.tifxyz",
+                "20251208130119-on-20231117161658-7.91um.tifxyz",
+                "ink-labels/2.399um-volume-20251217075048/20260918",
+            ),
+            (
+                "20251212185248-w029_20251212185248662_flatboi",
+                "20251212185248-on-20251217075048-2.399um.tifxyz",
+                "20251212185248-on-20231117161658-7.91um.tifxyz",
+                "ink-labels/2.399um-volume-20251217075048/20260918",
+            ),
+            (
+                "20251223230000-w031_2025122323_flatboi",
+                "20251223230000-on-20251217075048-2.399um.tifxyz",
+                "20251223230000-on-20231117161658-7.91um.tifxyz",
+                "ink-labels/2.399um-volume-20251217075048/20260918",
+            ),
+        ],
+    },
 ]
 
 
@@ -112,7 +190,7 @@ def assert_scroll_allowed(scroll: str) -> None:
 
 
 def half_cell_resample_coords(H: int, W: int, H9: int, W9: int) -> tuple[np.ndarray, np.ndarray]:
-    """Exact half-cell grid resample from (H, W) high-res mesh to (H9, W9) ~9 um mesh."""
+    """Exact half-cell grid resample from (H, W) high-res mesh to (H9, W9) ~8-9 um mesh."""
     iy, ix = np.meshgrid(np.arange(H), np.arange(W), indexing="ij")
     g9y = (iy + 0.5) * (H9 / H) - 0.5
     g9x = (ix + 0.5) * (W9 / W) - 0.5
@@ -179,14 +257,47 @@ def _read_mesh(mesh_dir: Path) -> tuple[np.ndarray, float]:
     return xyz, sc
 
 
-def _fetch_ct_chunk_128(vol_url: str, cz: int, cy: int, cx: int) -> np.ndarray:
-    """Fetch a single uncompressed 128^3 uint8 zarr v2 chunk from Vesuvius S3."""
+
+def _sample_zarr_2d(zdir: Path, cy: np.ndarray, cx: np.ndarray) -> np.ndarray:
+    """Sample a 2D zarr v3 mask at integer coordinates (cy, cx) in 4096x4096 tiles with low RAM."""
+    arr = zarr.open_array(str(zdir), mode="r")
+    ch_y, ch_x = 4096, 4096
+    out = np.zeros(cy.shape, dtype=bool)
+    by = cy // ch_y
+    bx = cx // ch_x
+    uniq_y = np.unique(by)
+    uniq_x = np.unique(bx)
+    for iy in uniq_y:
+        y0 = int(iy) * ch_y
+        y1 = min(y0 + ch_y, arr.shape[0])
+        m_y = (by == iy)
+        for ix in uniq_x:
+            m = m_y & (bx == ix)
+            if not np.any(m):
+                continue
+            x0 = int(ix) * ch_x
+            x1 = min(x0 + ch_x, arr.shape[1])
+            blk = np.asarray(arr[y0:y1, x0:x1]) > 0
+            out[m] = blk[cy[m] - y0, cx[m] - x0]
+    return out
+
+
+def _fetch_ct_chunk_128(vol_url: str, cz: int, cy: int, cx: int, zarr_dtype: str = "|u1") -> np.ndarray:
+    """Fetch a single uncompressed 128^3 zarr v2 chunk and return uint8 (128,128,128)."""
     with urllib.request.urlopen(f"{vol_url}/0/{cz}/{cy}/{cx}", timeout=30) as resp:
         raw = resp.read()
-    arr = np.frombuffer(raw, dtype=np.uint8)
-    if arr.size != 128 * 128 * 128:
-        raise ValueError(f"Unexpected chunk byte size {arr.size} at {cz}/{cy}/{cx}")
-    return arr.reshape(128, 128, 128).copy()
+    dt = np.dtype(zarr_dtype)
+    if dt == np.uint8:
+        arr = np.frombuffer(raw, dtype=np.uint8)
+        if arr.size != 128 * 128 * 128:
+            raise ValueError(f"Unexpected uint8 chunk size {arr.size} at {cz}/{cy}/{cx}")
+        return arr.reshape(128, 128, 128).copy()
+    if dt == np.uint16 or zarr_dtype in ("<u2", ">u2"):
+        arr16 = np.frombuffer(raw, dtype=dt)
+        if arr16.size != 128 * 128 * 128:
+            raise ValueError(f"Unexpected uint16 chunk size {arr16.size} at {cz}/{cy}/{cx}")
+        return (arr16 >> 8).astype(np.uint8).reshape(128, 128, 128).copy()
+    raise ValueError(f"Unsupported zarr dtype {zarr_dtype}")
 
 
 def run_self_test() -> None:
@@ -197,7 +308,8 @@ def run_self_test() -> None:
             raise AssertionError(f"Expected {blocked} to be blocked!")
         except ValueError:
             pass
-    assert_scroll_allowed("PHerc0139")
+    for allowed in ("PHerc0139", "PHerc0814", "PHerc0500P2", "PHerc0009B", "PHerc1667"):
+        assert_scroll_allowed(allowed)
 
     # Half-cell resample preserves center of domain
     g9y, g9x = half_cell_resample_coords(100, 100, 50, 50)
@@ -231,6 +343,9 @@ def main() -> None:
     args.out_dir.mkdir(parents=True, exist_ok=True)
     samples_dir = args.out_dir / "samples"
     samples_dir.mkdir(parents=True, exist_ok=True)
+    # Remove any old sample .npz files to avoid stale orphans
+    for old_npz in samples_dir.glob("*.npz"):
+        old_npz.unlink()
 
     manifest_rows: list[dict[str, Any]] = []
     inventory: list[dict[str, Any]] = []
@@ -238,8 +353,9 @@ def main() -> None:
     for src in PILOT_SOURCES:
         scroll = src["scroll"]
         assert_scroll_allowed(scroll)
-        vol_url = f"{BASE_S3}/{scroll}/volumes/{src['vol_9um']}"
+        vol_url = src.get("vol_url", f"{BASE_S3}/{scroll}/volumes/{src['vol_9um']}")
         vmeta = json.loads(urllib.request.urlopen(f"{vol_url}/0/.zarray", timeout=20).read().decode())
+        zarr_dtype = vmeta.get("dtype", "|u1")
         scroll_cubes_all = []
         scroll_sup_total = 0
         scroll_ink_total = 0
@@ -253,7 +369,8 @@ def main() -> None:
             xyz_hi, sc_hi = _read_mesh(d_hi)
             xyz_9, _ = _read_mesh(d_9)
 
-            labs = {}
+            zdirs = {}
+            shapes = {}
             for k in ("inklabels", "supervision"):
                 zdir = args.cache_dir / scroll / seg / f"{k}.zarr" / "0"
                 _dl(f"{BASE_S3}/{scroll}/segments/{seg}/{lab_rel}/{k}.zarr/0/zarr.json", zdir / "zarr.json")
@@ -263,23 +380,27 @@ def main() -> None:
                 for iy in range(ny):
                     for ix in range(nx):
                         _dl(f"{BASE_S3}/{scroll}/segments/{seg}/{lab_rel}/{k}.zarr/0/c/{iy}/{ix}", zdir / "c" / str(iy) / str(ix))
-                labs[k] = np.asarray(zarr.open_array(str(zdir), mode="r")[:]) > 0
+                zdirs[k] = zdir
+                shapes[k] = tuple(jm["shape"])
 
             H, W = xyz_hi.shape[:2]
             H9, W9 = xyz_9.shape[:2]
-            Hc, Wc = labs["inklabels"].shape
+            Hc, Wc = shapes["inklabels"]
             iy, ix = np.meshgrid(np.arange(H), np.arange(W), indexing="ij")
             cy = np.clip(np.rint(iy / sc_hi).astype(np.int64), 0, Hc - 1)
             cx = np.clip(np.rint(ix / sc_hi).astype(np.int64), 0, Wc - 1)
             g9y, g9x = half_cell_resample_coords(H, W, H9, W9)
             xyz9_on_hi = bilinear(xyz_9, g9y, g9x)
 
-            sup_mask = labs["supervision"][cy, cx] & np.isfinite(xyz_hi).all(-1) & np.isfinite(xyz9_on_hi).all(-1)
-            ink_mask = labs["inklabels"][cy, cx]
+            sup_samp = _sample_zarr_2d(zdirs["supervision"], cy, cx)
+            ink_samp = _sample_zarr_2d(zdirs["inklabels"], cy, cx)
+            sup_mask = sup_samp & np.isfinite(xyz_hi).all(-1) & np.isfinite(xyz9_on_hi).all(-1)
+            ink_mask = ink_samp
             pts9 = xyz9_on_hi[sup_mask]
             ink_f = ink_mask[sup_mask]
             scroll_sup_total += int(len(pts9))
             scroll_ink_total += int(ink_f.sum())
+            print(f'  [{scroll}] seg {seg}: sup={len(pts9)} ink={int(ink_f.sum())}', flush=True)
 
             # Group by native 128^3 zarr chunk coordinates (cz, cy, cx)
             c_zyx = (pts9[:, ::-1] // 128).astype(np.int64)
@@ -309,9 +430,19 @@ def main() -> None:
         # Select top balanced sample cubes (0.15 <= ink_fraction <= 0.65, highest sup_points) and download real 128^3 CT
         candidates = [x for x in scroll_cubes_all if 0.15 <= x[0]["ink_fraction"] <= 0.65]
         candidates.sort(key=lambda x: x[0]["sup_points"], reverse=True)
-        picked = candidates[: args.samples_per_scroll]
+        picked = []
+        seen_coords: set[tuple[int, int, int]] = set()
+        for item in candidates:
+            key = (item[0]["cz"], item[0]["cy"], item[0]["cx"])
+            if key in seen_coords:
+                continue
+            seen_coords.add(key)
+            picked.append(item)
+            if len(picked) >= args.samples_per_scroll:
+                break
+
         for row, pts_sub, ink_sub in picked:
-            ct = _fetch_ct_chunk_128(vol_url, row["cz"], row["cy"], row["cx"])
+            ct = _fetch_ct_chunk_128(vol_url, row["cz"], row["cy"], row["cx"], zarr_dtype=zarr_dtype)
             sup_v, ink_v = voxelize_cube_labels(pts_sub, ink_sub, (row["z0"], row["y0"], row["x0"]), side=128)
             fname = f"{scroll}_c{row['cz']}_{row['cy']}_{row['cx']}.npz"
             fpath = samples_dir / fname
@@ -332,6 +463,8 @@ def main() -> None:
             "scroll": scroll,
             "voxel_um": src["um_9"],
             "volume_zarr": src["vol_9um"],
+            "volume_url": vol_url,
+            "volume_dtype": zarr_dtype,
             "volume_shape_zyx": vmeta["shape"],
             "segments": [s[0] for s in src["segments"]],
             "total_supervised_points": scroll_sup_total,
@@ -340,7 +473,7 @@ def main() -> None:
             "cubes_128_count": len(scroll_cubes_all),
             "sample_cubes_included": len(picked),
         })
-        print(f"Scroll {scroll}: cubes={len(scroll_cubes_all)} sup_pts={scroll_sup_total} ink_pts={scroll_ink_total}", flush=True)
+        print(f"Scroll {scroll}: segs={len(src['segments'])} cubes={len(scroll_cubes_all)} sup_pts={scroll_sup_total} ink_pts={scroll_ink_total}", flush=True)
 
     # Write manifest.csv and scroll_inventory.json
     csv_path = args.out_dir / "manifest.csv"
@@ -352,12 +485,15 @@ def main() -> None:
 
     inv_path = args.out_dir / "scroll_inventory.json"
     inv_obj = {
-        "dataset": "vesuvius-open-3d-ink-9um-pilot-v0.1",
+        "dataset": "vesuvius-open-3d-ink-9um-v0.2",
         "license_data": "CC-BY-NC-4.0",
         "license_code": "MIT",
+        "s3_metadata_snapshot": "metadata/history/20261215T133518Z/metadata.json",
+        "s3_samples_audited": 52,
         "excluded_holdout_scrolls": sorted(HOLDOUT_SCROLLS),
         "excluded_other_scrolls": sorted(EXCLUDED_SCROLLS),
         "total_scrolls": len(inventory),
+        "total_segments": sum(len(x["segments"]) for x in inventory),
         "total_cubes_128": len(manifest_rows),
         "total_supervised_points": sum(x["total_supervised_points"] for x in inventory),
         "total_ink_points": sum(x["total_ink_points"] for x in inventory),
@@ -365,7 +501,7 @@ def main() -> None:
         "scrolls": inventory,
     }
     inv_path.write_text(json.dumps(inv_obj, indent=2))
-    print(f"HARVEST COMPLETE: {len(inventory)} scrolls, {len(manifest_rows)} cubes in {time.time()-t0:.1f}s", flush=True)
+    print(f"HARVEST COMPLETE: {len(inventory)} scrolls, {inv_obj['total_segments']} segments, {len(manifest_rows)} cubes in {time.time()-t0:.1f}s", flush=True)
 
 
 if __name__ == "__main__":

@@ -5,8 +5,9 @@ Checks:
 1. scripts/harvest_9um_3d_labels.py --self-test passes
 2. scripts/eval_ink3d.py --self-test passes
 3. Zero holdout/excluded scrolls appear in data/manifest.csv or data/scroll_inventory.json
-4. All sample .npz files exist, have shape (128,128,128), valid masks (ink <= sup), and match SHA-256 in manifest.csv
-5. Key quantitative numbers in README.md match data/scroll_inventory.json and results/*.json
+4. All sample .npz files exist (no stale orphans), have shape (128,128,128), valid masks (ink <= sup), and match SHA-256 in manifest.csv
+5. Comparison figures exist and are valid PNGs
+6. Key quantitative numbers in README.md match data/scroll_inventory.json and results/*.json
 """
 from __future__ import annotations
 
@@ -45,11 +46,15 @@ def main() -> None:
     assert len(rows) == inv["total_cubes_128"], f"Manifest row count {len(rows)} != {inv['total_cubes_128']}"
     scrolls_in_csv = {r["scroll"] for r in rows}
     assert not (scrolls_in_csv & HOLDOUT), f"Holdout scroll leaked into manifest.csv: {scrolls_in_csv & HOLDOUT}"
-    print(f"[OK] Compliance check: 0 holdout/excluded scrolls across {len(scrolls_in_csv)} scrolls, {len(rows)} cubes")
+    assert scrolls_in_csv == scrolls_in_inv, f"Scroll mismatch: csv={scrolls_in_csv} vs inv={scrolls_in_inv}"
+    print(f"[OK] Compliance check: 0 holdout/excluded scrolls across {len(scrolls_in_csv)} scrolls, {inv.get('total_segments', '?')} segments, {len(rows)} cubes")
 
-    # 4: Sample .npz integrity & SHA-256
+    # 4: Sample .npz integrity, SHA-256, and zero stale orphans
     sample_rows = [r for r in rows if r["sample_file"]]
-    assert len(sample_rows) >= 6, f"Expected >=6 sample cubes, got {len(sample_rows)}"
+    assert len(sample_rows) >= 10, f"Expected >=10 sample cubes (2 per scroll across 5 scrolls), got {len(sample_rows)}"
+    expected_files = {Path(r["sample_file"]).name for r in sample_rows}
+    actual_files = {p.name for p in (ROOT / "data/samples").glob("*.npz")}
+    assert expected_files == actual_files, f"Sample file mismatch: expected={expected_files}, actual={actual_files}"
     for r in sample_rows:
         p = ROOT / r["sample_file"]
         assert p.is_file(), f"Missing sample file {p}"
@@ -60,15 +65,20 @@ def main() -> None:
         assert d["sup"].shape == (128, 128, 128) and d["ink"].shape == (128, 128, 128)
         assert np.all(d["ink"] <= d["sup"]), f"ink > sup in {p}"
         assert int(d["sup"].sum()) > 0 and int(d["ink"].sum()) > 0
-    print(f"[OK] Sample cubes verified: {len(sample_rows)} .npz files passed shape/mask/SHA-256 checks")
+    print(f"[OK] Sample cubes verified: {len(sample_rows)} .npz files passed shape/mask/SHA-256/no-orphan checks")
 
-    # 5: README number consistency
+    # 5: Comparison figures exist and have valid PNG signature
+    for fig_rel in ("figures/dataset_5scrolls_ct_vs_labels.png", "figures/benchmark_0841_methods_comparison.png"):
+        fp = ROOT / fig_rel
+        assert fp.is_file(), f"Missing comparison figure {fp}"
+        raw = fp.read_bytes()
+        assert raw[:8] == b"\x89PNG\r\n\x1a\n" and len(raw) > 20_000, f"Invalid PNG {fp} ({len(raw)} bytes)"
+        print(f"[OK] Figure verified: {fig_rel} ({len(raw)/1024:.1f} KB)")
+
+    # 6: README number consistency
     readme = (ROOT / "README.md").read_text()
-    for token in (str(inv["total_cubes_128"]), f"{inv['total_cubes_128']:,}", f"{inv['total_supervised_points']:,}"):
-        if token in readme:
-            break
-    else:
-        raise AssertionError(f"README.md missing total cube/point counts from scroll_inventory.json")
+    for token in (f"{inv['total_cubes_128']:,}", f"{inv['total_supervised_points']:,}", f"{inv['total_ink_points']:,}"):
+        assert token in readme, f"README.md missing verified count {token} from scroll_inventory.json"
 
     for res_file in sorted((ROOT / "results").glob("g0_*.json")):
         jd = json.loads(res_file.read_text())

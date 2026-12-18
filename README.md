@@ -1,25 +1,39 @@
-# Open 3D Ink Labels (~9 µm) & Cross-Scroll Benchmark
+# Open 3D Ink Labels (~8–9 µm) & Cross-Scroll Benchmark
 
-An open, multi-scroll **~9 µm isotropic 3D ink label dataset**, reproducible **harvesting pipeline**, and standardized **held-out benchmark** for the [Vesuvius Challenge 3D Ink Detection Prize](https://scrollprize.org/).
+An open, multi-scroll **~8–9 µm isotropic 3D ink label dataset**, reproducible **harvesting pipeline**, side-by-side **visual comparisons**, and standardized **held-out benchmark** for the [Vesuvius Challenge 3D Ink Detection Prize](https://scrollprize.org/).
 
 ## Highlights (Aligned with Progress Prize Criteria)
-- **Multi-scroll ~9 µm 3D dataset (Pilot v0.1)**: **1,059** labeled 128³ cubes (**409,230** organizer-supervised surface points, **112,356** ink points) across **4 strictly non-holdout scrolls** (`PHerc0139`, `PHerc0814`, `PHerc0500P2`, `PHerc0009B`), with **8 verified sample 128³ `.npz` cubes** committed directly in `data/samples/` for immediate download and testing.
-- **Exact half-cell `canvasmap` projection**: Maps organizer `20260918` 2.4 µm labels onto native ~9 µm 3D CT grids using the C. Thomas & S. Chicoineau / `ScrollPrize/villa` PR #2877 half-cell grid resample — avoiding the ~7.5–8 px misalignment of naive index scaling.
+- **Exhaustive Multi-Scroll ~8–9 µm 3D Dataset (v0.2)**: **5,646** labeled 128³ cubes (**1,788,056** organizer-supervised surface points, **453,503** ink points) across **all 5 eligible non-holdout scrolls** (**17 organizer-labeled segments**: `PHerc0139`, `PHerc0814`, `PHerc0500P2`, `PHerc0009B`, and `PHerc1667` / Scroll 4), with **10 verified sample 128³ `.npz` cubes** (2 per scroll) committed directly in `data/samples/`.
+- **Exhaustive 52-Sample S3 Audit**: Audited all 52 samples in the official `vesuvius-challenge-open-data` catalog (`metadata/history/20261215T133518Z/metadata.json`). Only 7 samples have organizer `20260918` ink labels: 2 are excluded (`PHercParis4` out of scope; `PHerc0841` held out strictly for evaluation), leaving exactly **5 eligible non-holdout scrolls (17 segments)** — all 5 are included in v0.2 (up from 4 scrolls / 6 segments / 1,059 cubes in Pilot v0.1).
+- **Exact half-cell `canvasmap` projection**: Maps organizer `20260918` ~2.2–2.4 µm labels onto native ~7.91–9.36 µm 3D CT grids using the C. Thomas & S. Chicoineau / `ScrollPrize/villa` PR #2877 half-cell grid resample — avoiding the ~7.5–8 px misalignment of naive index scaling.
 - **Hardcoded holdout & scope guard**: `scripts/harvest_9um_3d_labels.py` enforces a compliance assertion refusing all 13 Grand Prize / 3D Ink holdout scrolls (`PHerc0125`, `0191`, `0211`, `0257`, `0268`, `0358`, `0800`, `0813`, `0826`, `1203`, `1218`, `1447`, `1545`), excludes `PHercParis4`, and keeps `PHerc0841` strictly held out for evaluation.
 - **Standardized 3D ink benchmark (`scripts/eval_ink3d.py`)**: Implements exact Mann-Whitney **point AUC**, normal **band-max AUC (`k=1..4`)**, **Dice@0.5 / best-threshold Dice**, and a **longest-stroke / character-run readability proxy**, verified by built-in synthetic unit tests (`--self-test`).
-- **Automated verification**: `scripts/verify_repo.py` runs all unit tests, checks SHA-256 integrity of every sample cube, audits zero holdout-scroll leakage, and verifies documentation numbers against JSON outputs.
+- **Automated verification**: `scripts/verify_repo.py` runs all unit tests, checks SHA-256 integrity of every sample cube, audits zero holdout-scroll leakage, checks comparison figures, and verifies documentation numbers against JSON outputs.
 
-## Pilot v0.1 Dataset Summary (`data/scroll_inventory.json`)
+## v0.2 Dataset Summary (`data/scroll_inventory.json`)
 
 | Scroll | Voxel Size | Segments | Supervised Points | Ink Points | Ink Frac | 128³ Cubes | Samples in Repo |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| `PHerc0139` | 9.362 µm | 3 | 161,782 | 56,115 | 0.3469 | 470 | 2 |
+| `PHerc0139` | 9.362 µm | 8 | 293,607 | 98,254 | 0.3346 | 907 | 2 |
 | `PHerc0814` | 9.362 µm | 1 | 23,485 | 7,381 | 0.3143 | 67 | 2 |
 | `PHerc0500P2` | 9.362 µm | 1 | 113,233 | 24,087 | 0.2127 | 241 | 2 |
 | `PHerc0009B` | 8.640 µm | 1 | 110,730 | 24,773 | 0.2237 | 281 | 2 |
-| **Total** | **8.64–9.36 µm** | **6** | **409,230** | **112,356** | **0.2746** | **1,059** | **8** |
+| `PHerc1667` (Scroll 4) | 7.910 µm | 6 | 1,247,001 | 299,008 | 0.2398 | 4,150 | 2 |
+| **Total (5 scrolls)** | **7.91–9.36 µm** | **17** | **1,788,056** | **453,503** | **0.2536** | **5,646** | **10** |
 
-See [`DATASET_CARD.md`](DATASET_CARD.md) for cube format, S3 volume names, and coordinate conventions.
+See [`DATASET_CARD.md`](DATASET_CARD.md) for cube format, volume URLs, S3 audit details, and coordinate conventions.
+
+## Visual Comparisons (Real Data)
+
+### 1. Native ~8–9 µm CT vs Organizer 3D Ink Labels Across All 5 Scrolls
+Each row shows a real 128³ sample cube from `data/samples/`: native CT cross-section, voxel-aligned supervised papyrus surface (cyan) + organizer `20260918` ink (orange), and 3D-to-2D sheet projection.
+
+![All 5 Eligible Non-Holdout Scrolls: CT vs Organizer 3D Ink Labels](figures/dataset_5scrolls_ct_vs_labels.png)
+
+### 2. Held-Out PHerc0841 (9.366 µm): Organizer GT vs Official 3D Models Side-by-Side
+Real-data side-by-side comparison on all 3 held-out PHerc0841 benchmark segments (60,213 strict points): Organizer `20260918` ground truth vs official `scrollprize/stos`, single-scroll fine-tuned `stos_9um_exp2`, and official `scrollprize/ink_3d_dino_guided` (band-max ±4 voxels).
+
+![Held-Out PHerc0841: Organizer GT vs Official 3D Models](figures/benchmark_0841_methods_comparison.png)
 
 ## Quantitative Baselines (`results/pherc0139_baselines.json` & [`BENCHMARK.md`](BENCHMARK.md))
 
@@ -44,16 +58,19 @@ See [`DATASET_CARD.md`](DATASET_CARD.md) for cube format, S3 volume names, and c
 
 ## Quick Start (10-Second Verification)
 ```bash
-pip install numpy scipy tifffile "zarr>=3"
+pip install numpy scipy tifffile pillow "zarr>=3"
 
-# 1. Run full verification suite (unit tests, compliance guard, sample cube SHA-256, doc sync)
+# 1. Run full verification suite (unit tests, compliance guard, sample cube SHA-256, figures, doc sync)
 python scripts/verify_repo.py
 
-# 2. Load any included 128^3 9 um sample cube
-python -c "import numpy as np; d = np.load('data/samples/PHerc0139_c26_22_17.npz'); print({k: d[k].shape for k in d.files})"
+# 2. Load any included 128^3 sample cube
+python -c "import numpy as np; d = np.load('data/samples/PHerc1667_c25_14_7.npz'); print({k: d[k].shape for k in d.files})"
 
-# 3. Re-harvest full manifest & sample cubes from public Vesuvius S3
+# 3. Re-harvest full 5-scroll / 17-segment manifest & sample cubes from public Vesuvius Open Data
 python scripts/harvest_9um_3d_labels.py --out-dir data --samples-per-scroll 2
+
+# 4. Regenerate dataset comparison figure
+python scripts/generate_figures.py --root .
 ```
 
 ## Licenses
