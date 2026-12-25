@@ -10,6 +10,93 @@ An open, multi-scroll **~8–9 µm isotropic 3D ink label dataset**, reproducibl
 - **Standardized 3D ink benchmark (`scripts/eval_ink3d.py`)**: Implements exact Mann-Whitney **point AUC**, normal **band-max AUC (`k=1..4`)**, **Dice@0.5 / best-threshold Dice**, and a **longest-stroke / character-run readability proxy**, verified by built-in synthetic unit tests (`--self-test`).
 - **Automated verification**: `scripts/verify_repo.py` runs all unit tests, checks SHA-256 integrity of every sample cube, audits zero holdout-scroll leakage, checks comparison figures, and verifies documentation numbers against JSON outputs.
 
+## v0.5.0 — 3D-Normal Auto-Orienting Pure-CT Single-Sheet Unwrapper + Root-Cause Diagnostic
+
+This release adds `pure_ct_umbilicus_v2/unwrap_local_sheet_3d.py`, a CPU-only, zero-external-mesh single-sheet unwrapper that chooses its projection from the local 3D sheet orientation, four visual proof figures from the `1024x1024x512` reserved-third ROIs, and a quantitative root-cause diagnostic (`results/diag_root_cause_and_outer_rois.json`).
+
+### How the auto-orientation works
+
+1. **Ink peaks.** The top-`k` ink peaks of the run's `shard_0_of_1/ink3d_uint8.zarr` are found on a 2x max-pooled, smoothed volume (non-maximum suppression, minimum XY separation 150 voxels, at least 40 voxels from the umbilicus).
+2. **3D structure-tensor normal.** Around each peak a +-32 voxel CT neighbourhood is smoothed (sigma 2.0) and the gradients `(gz, gy, gx)` form the 3x3 structure tensor `J = mean(g g^T)`. The eigenvector of the largest eigenvalue is the sheet normal `n = (nz, ny, nx)` (sign fixed so `nz >= 0`).
+3. **Mode dispatch** on `|nz|` with threshold `0.6`:
+   - **Mode XY (`|nz| >= 0.6`)** — the sheet is close to horizontal, i.e. a flattened / face-on layer. A smooth height field `z*(y, x)` is integrated over the local patch with a Viterbi tracker seeded at the peak (CT ridge response + ink), and the ink is max-projected over +-3 voxels in z. Example: `PHerc0268`, peak #1 `n = (0.9518, 0.3062, -0.0179)`; the full top-6 run took **17.7 s on CPU**.
+   - **Mode ZS (`|nz| < 0.6`)** — the sheet is close to vertical, i.e. an upright scroll wrap. The sheet curve is tangent-tracked in `(y, x)` on the peak slice (structure-tensor orientation, +-300 voxels of arc length), then followed slice by slice through z with a continuity-constrained Viterbi tracker, producing a local `(z, s)` image of that single sheet; the ink is max-projected over +-3 voxels along the in-plane sheet normal. Examples: `PHerc0800`, `PHerc0125`, `PHerc0813` (peak #1 `n = (0.0304, -0.9360, 0.3507)`); the full top-6 `PHerc0813` run took **47.7 s on CPU**.
+
+Only the CT volume and the 3D ink prediction are used; no mesh, segmentation or surface volume is loaded. All inputs and outputs are command-line arguments (`--help`).
+
+### Visual proof figures
+
+Each panel shows, left to right: contrast-stretched ink MIP, denoised + sharpened ink MIP, and the tracked single-sheet CT slice (d = 0).
+
+**Honest reading.** The tracked single-sheet CT panels recover the papyrus fibre / sheet texture of one sheet (orthogonal fibre weave on the vertical-wrap panels, sheet texture on the face-on `PHerc0268` panel). The ink panels of these current umbilicus-core ROIs show **diffuse bright blobs, and no readable Greek letters have been verified yet**. This motivates scanning mid-radius outer wraps (see the radius diagnostic below) instead of only the umbilicus core.
+
+`PHerc0800`, peak #4, tangent-tracked single-sheet (Method A, the (z, s) tracker used by Mode ZS for vertical wraps):
+
+![PHerc0800 peak 4 tangent-tracked single-sheet unwrap](pure_ct_umbilicus_v2/assets/PHerc0800_peak4_methodA.png)
+
+`PHerc0125`, peak #2, tangent-tracked single-sheet (Method A, the (z, s) tracker used by Mode ZS for vertical wraps):
+
+![PHerc0125 peak 2 tangent-tracked single-sheet unwrap](pure_ct_umbilicus_v2/assets/PHerc0125_peak2_methodA.png)
+
+`PHerc0268`, peak #1, auto-oriented **Mode XY**, `n = (0.95, 0.31, -0.02)` (horizontal / face-on sheet):
+
+![PHerc0268 Mode XY peak 1 face-on single-sheet unwrap](pure_ct_umbilicus_v2/assets/PHerc0268_modeXY_peak1.png)
+
+`PHerc0813`, peak #1, auto-oriented **Mode ZS**, `n = (0.03, -0.94, 0.35)` (vertical wrap):
+
+![PHerc0813 Mode ZS peak 1 vertical-wrap single-sheet unwrap](pure_ct_umbilicus_v2/assets/PHerc0813_modeZS_peak1.png)
+
+### Root-cause diagnostic (`results/diag_root_cause_and_outer_rois.json`)
+
+**CT intensity statistics** (uint8; `std_nz` = standard deviation over nonzero voxels):
+
+| Volume | Voxel (µm) | Sampled shape | Nonzero fraction | p1 | p50 | p99 | Mean (nonzero) | Std (nonzero) |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| PHerc0841 (labelled reference, vol9) | 9.0 | 256x256x256 | 0.9991 | 14 | 71 | 182 | 82.36 | **44.20** |
+| PHerc0800 reserved-third ROI | 8.64 | 128x512x512 | 1.0 | 39 | 110 | 166 | 107.16 | **28.01** |
+| PHerc0125 reserved-third ROI | 9.362 | 128x512x512 | 1.0 | 34 | 107 | 176 | 103.94 | **34.29** |
+| PHerc0268 reserved-third sample | 8.64 | 16,777,216 voxels | 1.0 | 48 | 116 | 163 | 110.40 | **29.42** |
+| PHerc0813 reserved-third sample | 9.362 | 16,777,216 voxels | 1.0 | 25 | 57 | 176 | 78.00 | **40.64** |
+
+The labelled reference `PHerc0841` has the widest CT intensity spread (std 44.20). `PHerc0800` (28.01) and `PHerc0268` (29.42) are markedly flatter, i.e. lower sheet-to-gap contrast in these ROIs.
+
+**Full-scroll radius vs umbilicus-core ROI coverage:**
+
+| Scroll | Full volume shape (ZxYxX) | r_p50 (vox) | r_p90 (vox) | r_p98 (vox) | r_max (vox) | Previous core-ROI half-width as % of r_p98 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| PHerc0800 | 24298x9867x9867 | 2367.2 | 3542.9 | **3868.8** | 4301.8 | **13.2%** |
+| PHerc0125 | 20840x8387x8387 | 1630.9 | 2745.6 | **3177.7** | 4031.7 | **16.1%** |
+| PHerc0813 | 16993x7947x7947 | 1686.6 | 2663.0 | **2950.3** | 3333.5 | **17.4%** |
+
+The earlier umbilicus-core ROIs therefore covered only about **13.2%–17.4%** of the scroll radius (r_p98). The same diagnostic proposes mid-radius outer-wrap ROIs (r_frac 0.45–0.64) for each of these scrolls; those outer-wrap scans are the next step and are not reported as results here.
+
+### Reproduce (v0.5.0)
+
+CPU synthetic self-test (no downloads, about 2 s): checks that synthetic vertical wraps are dispatched to Mode ZS and synthetic horizontal sheets to Mode XY, and that the PNG panels are written.
+
+```bash
+python pure_ct_umbilicus_v2/unwrap_local_sheet_3d.py --smoke-test
+python scripts/verify_repo.py
+```
+
+Single-sheet unwrap of one inference run (CPU). The CT ROI is read from `<run-dir>/ct_roi_uint8.npy` when cached; otherwise pass `--volume-url` with the public CT zarr URL.
+
+```bash
+python pure_ct_umbilicus_v2/unwrap_local_sheet_3d.py \
+  --run-dir ./runs/PHerc0268_roi1024x512 \
+  --umbilicus ./umbilicus_auto/PHerc0268.json \
+  --out-dir ./sheet_unwrapped_1024 \
+  --file-prefix PHerc0268 --top-k 6
+```
+
+Outputs: `<prefix>_modeXY_peak<k>.png` / `<prefix>_modeZS_peak<k>.png`, `<prefix>_mode3d_overview.png`, `<prefix>_mode3d_xy_diagnostics.png`, and `<prefix>_mode3d_summary.json` (per-peak normal, mode and statistics).
+
+### v0.5.0 Files
+
+- `pure_ct_umbilicus_v2/unwrap_local_sheet_3d.py` — 3D-normal auto-orienting single-sheet unwrapper (Mode XY / Mode ZS), CLI + `--smoke-test`.
+- `results/diag_root_cause_and_outer_rois.json` — CT intensity statistics and full-scroll radius / outer-ROI diagnostic.
+- `pure_ct_umbilicus_v2/assets/PHerc0800_peak4_methodA.png`, `pure_ct_umbilicus_v2/assets/PHerc0125_peak2_methodA.png`, `pure_ct_umbilicus_v2/assets/PHerc0268_modeXY_peak1.png`, `pure_ct_umbilicus_v2/assets/PHerc0813_modeZS_peak1.png`.
+
 ## v0.4.0 — Pure-CT Automatic Umbilicus v2 + 13-Scroll Zero-Mesh 3D Ink Benchmark & Radial Unwrapper
 
 This module adds the pure-CT automatic umbilicus v2, the completed 13/13 reserved-third core-ROI 3D ink benchmark, and the zero-mesh radial-shell unwrapper. It adds no label data.
