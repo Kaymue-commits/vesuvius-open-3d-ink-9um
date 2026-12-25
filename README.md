@@ -10,6 +10,88 @@ An open, multi-scroll **~8–9 µm isotropic 3D ink label dataset**, reproducibl
 - **Standardized 3D ink benchmark (`scripts/eval_ink3d.py`)**: Implements exact Mann-Whitney **point AUC**, normal **band-max AUC (`k=1..4`)**, **Dice@0.5 / best-threshold Dice**, and a **longest-stroke / character-run readability proxy**, verified by built-in synthetic unit tests (`--self-test`).
 - **Automated verification**: `scripts/verify_repo.py` runs all unit tests, checks SHA-256 integrity of every sample cube, audits zero holdout-scroll leakage, checks comparison figures, and verifies documentation numbers against JSON outputs.
 
+## v0.3 — Phase 2 Frozen 3D Ink Breakthrough on Held-Out PHerc0841
+
+Date: 2026-12-25 (UTC+8, Asia/Shanghai). Full table, timings, and visual notes: [`RESULTS_v0.3.md`](RESULTS_v0.3.md). Raw metrics: [`results/phase2/summary_phase2_final.json`](results/phase2/summary_phase2_final.json). History: [`CHANGELOG.md`](CHANGELOG.md).
+
+**Compliance**: 100% frozen official checkpoints (`reader-v3`, `reader-v4`), zero fine-tuned `ft0800` checkpoints, zero external mesh/segmentation.
+
+| Config | Mean Pt AUC | Seg 1 (`w00`) | Seg 2 | Seg 3 (Curved) | Band-Max AUC | Best Dice | `±3` Slab Mass (Ink) | `±8..12` Nbr Leak (Ink) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| `exp_c_rev` (8× TTA baseline, 8085.1s) | `0.78497` | `0.81820` | `0.85686` | `0.67986` | `0.79227` | `0.6147` | N/A | N/A |
+| `phase1_v3_1x` (1× TTA, 653.6s) | `0.78987` | `0.82924` | `0.84885` | `0.69152` | `0.78818` | `0.6126` | `31.79%` | `35.18%` |
+| `phase2_v3_rot4` (GPU 0, 4× TTA) | `0.80415` | **`0.84012`** | `0.86038` | `0.71196` | `0.80299` | `0.6192` | `31.85%` | `35.13%` |
+| `phase2_v4_rot4` (GPU 1, 4× TTA) | `0.79821` | `0.80461` | `0.85426` | **`0.73576`** | `0.79367` | `0.6221` | `31.47%` | `35.66%` |
+| `ens_v3_50_v4_50` (50/50 raw) | **`0.80668`** | `0.83148` | **`0.86413`** | `0.72443` | `0.80550` | `0.6265` | `31.67%` | `35.39%` |
+| **`ens50_relu025_p15`** (`ReLU(p-0.25)^1.5`) | **`0.80668`** | `0.83149` | **`0.86413`** | `0.72443` | `0.80550` | **`0.6273`** | **`39.84%`** | **`25.72%`** |
+| **`ens65_relu025_p15`** (`ReLU(p-0.25)^1.5`) | `0.80656` | `0.83521` | `0.86379` | `0.72067` | **`0.80569`** | `0.6246` | `39.81%` | `25.74%` |
+
+- `ens_v3_50_v4_50` reached **`0.80668`** mean Point AUC (**`+0.02171`** over `Exp-C rev` `0.78497`, **`+0.01681`** over Phase 1 `0.78987`), while running in **37.5 min** wall-clock (2.15× faster than `Exp-C rev`'s 2.25 h).
+- 100% zero-mesh monotone background-subtracted sharpening **`ReLU(p - 0.25)^1.5`** preserves **100% of within-sheet ranking** (`0.80668` / `0.80656` Point AUC, `0.00000` loss) while raising `±3` slab mass from **`31.67% -> 39.84%` (`+8.17 pts`)**, slashing `±8..12` neighbor leakage from **`35.39% -> 25.72%` (`-9.67 pts`)**.
+
+Verified timings: `phase2_v3_rot4` on GPU 0, `2240.4 s` (37.3 min), `~7.52 s/win`, 298 active windows; `phase2_v4_rot4` on GPU 1, `2252.8 s` (37.5 min), `~7.56 s/win`, 298 active windows.
+
+### Honest Visual Assessment
+
+- **Seg 1 (`20260220213127`, `Μ / ΠΕ / ΕΠ`)**: Diagonal smearing artifacts seen in `Exp-C rev` (especially in lower-left `ΕΠ`) are eliminated, and `Phase2+ReLU(p-0.25)^1.5` gives noticeably darker, cleaner empty papyrus and tighter `ΠΕ`/`ΕΠ` stroke clusters. However, strokes remain soft/blobby rather than crisp standalone letters (e.g., top bar of `Π` and outer curve of `Ε` are still faint).
+- **Seg 2 (`20260220214732`, `ΑΝ / CK`)**: Clearest visual win — `Α`, `Ν`, `C`, `K` have noticeably cleaner figure-ground separation and smoother strokes than `Exp-C rev` (which had harsh dark vertical cut artifacts through `Ν`).
+- **Seg 3 (`20260221022814`, `Κ`)**: Upper-half false-positive streaks from `Exp-C rev` are substantially suppressed and the main `Κ` junction + lower-right stroke are better localized, though `Κ` still appears as a soft bright cluster rather than a sharp standalone glyph without GT reference.
+
+In short: strokes are cleaner, and the diagonal smearing and vertical cut seams are removed, especially `ΑΝ / CK` on Seg 2, while the strokes are still soft rather than razor-sharp calligraphy.
+
+The fourth panel of each PNG is labeled `Phase2 Ens 65/35 (4x)`; the fifth is `Phase2+ReLU(p-0.25)^1.5` applied to that 65/35 ensemble (`ens65_relu025_p15`, mean Point AUC `0.80656`). The headline `0.80668` is the 50/50 ensemble.
+
+![Phase 2 comparison, Seg 1](figures/phase2_compare_20260220213127.png)
+
+![Phase 2 comparison, Seg 2](figures/phase2_compare_20260220214732.png)
+
+![Phase 2 comparison, Seg 3](figures/phase2_compare_20260221022814.png)
+
+### Crop size
+
+`scripts/ink3d/run_step3_curved.py` defaults to `--side 256`. This README already states held-out PHerc0841 is 9.366 µm. 256 × 9.366 µm = 2.397696 mm, which is ≤ 2.5 mm. That product is arithmetic from those two documented values, not a separately timed measurement in the Phase 2 report.
+
+### Reproduce v0.3
+
+Scripts live in `scripts/ink3d/`. Defaults are relative to the working directory; override any path on the command line. Inference needs PyTorch, zarr, NumPy, and the `koine_machines` reader loader used by the official frozen checkpoints. Evaluation needs NumPy, SciPy, and Pillow.
+
+```bash
+# Phase 2: frozen reader-v3, curved sheet, polarity -1, rot4 TTA
+python scripts/ink3d/run_step3_curved.py \
+  --checkpoint models/reader-v3/reader-v3.pth \
+  --umbilicus umbilicus_0841/umbilicus_grad_ray.json \
+  --polarity -1 --stride-w 2 --tta-mode rot4 --batch-size 32 \
+  --points-npz bench_0841/points_0841_9um.npz \
+  --vol9 bench_0841/vol9.zarr/0 \
+  --out-dir phase2/v3_rot4
+
+# Phase 2: frozen reader-v4, same geometry
+python scripts/ink3d/run_step3_curved.py \
+  --checkpoint models/reader-v4/reader-v4.pth \
+  --umbilicus umbilicus_0841/umbilicus_grad_ray.json \
+  --polarity -1 --stride-w 2 --tta-mode rot4 --batch-size 32 \
+  --points-npz bench_0841/points_0841_9um.npz \
+  --vol9 bench_0841/vol9.zarr/0 \
+  --out-dir phase2/v4_rot4
+
+# Phase 1 reference used by the evaluator: reader-v3 curved+gauss, 1x TTA (writes step3_curved/step3_curved_gauss_wide25.npz)
+python scripts/ink3d/run_step3_curved.py --polarity -1 --tta-mode none --stride-w 2 --batch-size 32 --out-dir step3_curved
+
+# Phase 1 radial sweep: evaluates both umbilicus polarities s=+1 and s=-1 in one pass
+python scripts/ink3d/run_step2_radial.py --tta-mode none --stride-w 2 --batch-size 32 --out-dir step2_radial
+
+# Final Phase 2 evaluation, ensembles, ReLU(p-0.25)^1.5, and comparison PNGs
+# Expects step3_curved/step3_curved_gauss_wide25.npz, phase2/v3_rot4/, phase2/v4_rot4/,
+# phase2/sheetness_ct_wide25.npz, the points npz, and the Exp-C rev prediction npz.
+python scripts/ink3d/phase2/eval_phase2_final.py \
+  --base . \
+  --points-npz bench_0841/points_0841_9um.npz \
+  --exp-c-rev runs/exp_c/exp_c_reader_v3_rev_preds.npz \
+  --out-dir phase2/eval_final
+```
+
+`eval_phase2_final.py` imports `eval_phase2.py` from the same directory. The committed `results/phase2/summary_phase2_final.json` is the verified output of that evaluation.
+
 ## v0.2 Dataset Summary (`data/scroll_inventory.json`)
 
 | Scroll | Voxel Size | Segments | Supervised Points | Ink Points | Ink Frac | 128³ Cubes | Samples in Repo |
