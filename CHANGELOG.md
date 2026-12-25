@@ -1,5 +1,13 @@
 # Changelog
 
+## v0.4.0 — 2026-12-26 (UTC+8, Asia/Shanghai)
+
+Pure-CT automatic umbilicus v2 + 13-scroll zero-mesh 3D ink benchmark & radial unwrapper.
+
+- Added `pure_ct_umbilicus_v2/` with `auto_umbilicus_v2.py`, `unwrap_radial_shells.py`, verified benchmark JSONs, QC figures, and v2 umbilicus JSONs for the 6 evaluation scrolls without an official umbilicus.
+- 7-scroll holdout: mean reserved-third normal-sign agreement v1 92.04% -> v2 93.21%; minimum v1 86.03% -> v2 88.99%.
+- 13/13 evaluation scrolls have a completed reserved-third core-ROI prediction. No readable Greek letters have been verified in the radial-shell strips.
+
 ## v0.3 — 2026-12-25 (UTC+8, Asia/Shanghai)
 
 Phase 2 frozen `reader-v3` + `reader-v4` 3D ink breakthrough on held-out `PHerc0841` (all 3 segments).
